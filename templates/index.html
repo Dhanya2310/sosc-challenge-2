@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GitError Guide explains common Git errors in plain English and shows safe commands to fix them.">
+  <title>GitError Guide — Understand and fix Git errors</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="GitError Guide home">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5b8cff"/>
+              <stop offset="55%" stop-color="#8b7bff"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#brandGradient)"/>
+          <g fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="14" cy="12.5" r="2.6"/>
+            <circle cx="14" cy="27.5" r="2.6"/>
+            <circle cx="26" cy="20" r="2.6"/>
+            <path d="M14 15.1v9.8"/>
+            <path d="M14 17.2c0 3 3.4 2.8 5.6 2.8h1.8"/>
+          </g>
+        </svg>
+        <span class="brand-text">GitError<span class="brand-accent">Guide</span></span>
+      </a>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="icon theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/>
+          <path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/>
+          <path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/>
+          <path d="M20 12h2"/>
+          <path d="m6.34 17.66-1.41 1.41"/>
+          <path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <svg class="icon theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="heroTitle">
+      <p class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Your friendly Git error decoder
+      </p>
+      <h1 id="heroTitle">Git errors? <span class="gradient-text">Let's fix them.</span></h1>
+      <p class="hero-sub">Paste the error message Git gave you. We'll explain what went wrong in plain English and walk you through the fix, one safe command at a time.</p>
+    </section>
+
+    <section class="workspace container" aria-label="Identify a Git error">
+      <div class="input-card">
+        <div class="field-head">
+          <label for="errorInput">Paste your Git error</label>
+          <span class="field-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to identify</span>
+        </div>
+
+        <textarea
+          id="errorInput"
+          name="error"
+          class="error-input"
+          rows="8"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="fatal: not a git repository (or any of the parent directories): .git"
+          aria-describedby="charCount fieldError"
+        ></textarea>
+
+        <p class="field-error" id="fieldError" role="alert" hidden></p>
+
+        <div class="actions-row">
+          <span class="char-count" id="charCount">0 / 2000</span>
+          <div class="actions-buttons">
+            <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+            <button class="btn btn-primary" id="identifyBtn" type="button">
+              <span class="spinner" id="btnSpinner" aria-hidden="true" hidden></span>
+              <span id="identifyLabel">Identify Error</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="examples">
+          <div class="examples-head">
+            <span class="examples-title">No error handy? Try an example</span>
+            <span class="examples-hint">Click one to fill the box and run it</span>
+          </div>
+          <div class="example-list" id="exampleList"></div>
+        </div>
+      </div>
+
+      <section class="result-region" id="resultRegion" aria-live="polite" aria-label="Error explanation"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GitError Guide <span aria-hidden="true">·</span> Matches your text against local rules. Nothing is executed or sent to a third party.</p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">GitError Guide needs JavaScript to identify errors. Please enable it and reload the page.</p>
+  </noscript>
+</body>
+</html>

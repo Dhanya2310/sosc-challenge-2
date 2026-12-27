@@ -1,0 +1,796 @@
+[
+  {
+    "id": "not-a-git-repository",
+    "title": "Not a Git repository",
+    "category": "Repository setup",
+    "patterns": [
+      "fatal:\\s*not a git repository",
+      "not a git repository \\(or any of the parent directories\\)"
+    ],
+    "explanation": "Git could not find a .git folder in the current folder or any parent folder. You are either in the wrong folder, or this project has not been initialised with Git yet.",
+    "steps": [
+      "Check which folder your terminal is in (pwd on macOS/Linux/Git Bash, cd on Windows Command Prompt).",
+      "Move into your project folder with cd, for example: cd path/to/your-project.",
+      "Run git status to check whether Git recognises the folder.",
+      "If this is a brand new project that you want Git to track, run git init."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Check whether the current folder is a Git repository."
+      },
+      {
+        "command": "git init",
+        "description": "Start tracking a new project with Git. Only use this in the correct project folder."
+      }
+    ]
+  },
+  {
+    "id": "remote-origin-already-exists",
+    "title": "Remote 'origin' already exists",
+    "category": "Remotes",
+    "patterns": [
+      "remote origin already exists"
+    ],
+    "explanation": "A remote called origin is already connected to this repository. Git only allows one remote with each name, so adding origin a second time is refused.",
+    "steps": [
+      "Show the current remote addresses with git remote -v.",
+      "If the existing address is wrong, replace it with the correct one using git remote set-url.",
+      "If you want to keep origin and add another remote, give the new remote a different name such as upstream."
+    ],
+    "commands": [
+      {
+        "command": "git remote -v",
+        "description": "Show the names and URLs of all remotes."
+      },
+      {
+        "command": "git remote set-url origin <repository-url>",
+        "description": "Point the existing origin remote at the correct repository URL."
+      },
+      {
+        "command": "git remote add upstream <repository-url>",
+        "description": "Add a second remote with a different name."
+      }
+    ]
+  },
+  {
+    "id": "non-fast-forward-push-rejected",
+    "title": "Push rejected: remote has newer commits (non-fast-forward)",
+    "category": "Pushing",
+    "patterns": [
+      "non-fast-forward",
+      "updates were rejected because the remote contains work",
+      "tip of your current branch is behind",
+      "remote contains work that you do"
+    ],
+    "explanation": "Your push was rejected because the remote branch has commits that are not in your local branch yet. Git blocks the push so you do not overwrite work that someone else (or you on another computer) pushed.",
+    "steps": [
+      "Download the latest information from the remote with git fetch origin.",
+      "Bring the remote commits into your branch with git pull --rebase origin main. Replace main with your branch name if it is different.",
+      "If the pull reports a conflict, resolve it, stage the fixed files and run git rebase --continue.",
+      "Push again with git push origin main.",
+      "Avoid git push --force: it can delete or overwrite other people's commits on the remote."
+    ],
+    "commands": [
+      {
+        "command": "git fetch origin",
+        "description": "Download the latest commits and branches from origin without changing your files."
+      },
+      {
+        "command": "git pull --rebase origin main",
+        "description": "Replay your local commits on top of the latest remote branch."
+      },
+      {
+        "command": "git push origin main",
+        "description": "Push your updated branch to the remote."
+      }
+    ]
+  },
+  {
+    "id": "merge-conflict",
+    "title": "Merge conflict",
+    "category": "Merging and pulling",
+    "patterns": [
+      "CONFLICT \\(content\\)",
+      "Automatic merge failed; fix conflicts",
+      "fix conflicts and then commit the result",
+      "Resolve all conflicts manually",
+      "could not apply .* conflict",
+      "Committing is not possible because you have unmerged files",
+      "unresolved conflict",
+      "MERGE_HEAD exists",
+      "You have not concluded your merge"
+    ],
+    "explanation": "Git tried to combine two versions of the same lines and could not decide which one to keep. The affected files now contain conflict markers (<<<<<<<, =======, >>>>>>>) that you need to edit by hand.",
+    "steps": [
+      "Run git status to see which files are conflicted. They are listed as 'both modified'.",
+      "Open each conflicted file in a text editor and choose the code you want to keep. Delete the conflict marker lines (<<<<<<<, =======, >>>>>>>).",
+      "Stage each fixed file with git add <file>.",
+      "Finish the operation: run git commit if you were merging, or git rebase --continue if you were rebasing.",
+      "To cancel and go back to how things were before the merge, run git merge --abort."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "List the files that still have conflicts."
+      },
+      {
+        "command": "git add <file>",
+        "description": "Mark a conflicted file as resolved after you edit it."
+      },
+      {
+        "command": "git commit",
+        "description": "Complete the merge after all conflicts are resolved and staged."
+      },
+      {
+        "command": "git merge --abort",
+        "description": "Cancel the merge and return to the state before it started."
+      }
+    ]
+  },
+  {
+    "id": "local-changes-would-be-overwritten",
+    "title": "Local changes would be overwritten",
+    "category": "Merging and pulling",
+    "patterns": [
+      "Your local changes to the following files would be overwritten",
+      "would be overwritten by (merge|checkout|rebase)",
+      "Please commit your changes or stash them before you"
+    ],
+    "explanation": "You have uncommitted changes in files that the merge, pull, checkout or rebase needs to modify. Git stops to protect your unfinished work.",
+    "steps": [
+      "Save your changes with git stash push -u -m \"save work in progress\". The -u option also saves new untracked files.",
+      "Run the command that failed again, for example git pull origin main.",
+      "Bring your saved changes back with git stash pop.",
+      "If restoring your changes causes a conflict, resolve it in your editor, stage the file with git add and commit.",
+      "Another option is to commit your work first with git add and git commit, then merge or pull."
+    ],
+    "commands": [
+      {
+        "command": "git stash push -u -m \"save work in progress\"",
+        "description": "Temporarily save tracked and untracked changes."
+      },
+      {
+        "command": "git pull origin main",
+        "description": "Download and merge the latest remote changes."
+      },
+      {
+        "command": "git stash pop",
+        "description": "Re-apply your saved changes after the pull."
+      },
+      {
+        "command": "git stash list",
+        "description": "Show saved stashes if you need to find your work later."
+      }
+    ]
+  },
+  {
+    "id": "unrelated-histories",
+    "title": "Refusing to merge unrelated histories",
+    "category": "Merging and pulling",
+    "patterns": [
+      "refusing to merge unrelated histories",
+      "unrelated histories"
+    ],
+    "explanation": "Git sees two commit histories that do not share a common starting commit. This often happens when you create a repository locally (with git init and a first commit) and then try to pull from a remote repository that already has its own commits.",
+    "steps": [
+      "Confirm you are in the right repository and on the right branch with git status and git branch --show-current.",
+      "Pull again and explicitly allow the two histories to be joined: git pull origin main --allow-unrelated-histories.",
+      "Resolve any merge conflicts that appear, stage the files and commit.",
+      "Push your combined history with git push -u origin main."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Check the current branch and the state of your files."
+      },
+      {
+        "command": "git pull origin main --allow-unrelated-histories",
+        "description": "Merge the remote branch even though it has a separate history."
+      },
+      {
+        "command": "git push -u origin main",
+        "description": "Push the combined history and set the upstream branch."
+      }
+    ]
+  },
+  {
+    "id": "permission-denied-publickey",
+    "title": "Permission denied (publickey)",
+    "category": "Authentication",
+    "patterns": [
+      "Permission denied \\(publickey",
+      "git@github\\.com: Permission denied"
+    ],
+    "explanation": "The Git host did not recognise the SSH key on this computer. Either no SSH key has been created, or the public key has not been added to your account on the Git host.",
+    "steps": [
+      "Test the SSH connection with ssh -T git@github.com. A message saying GitHub does not provide shell access means the connection worked.",
+      "If you do not have a key yet, create one with ssh-keygen -t ed25519 -C \"your-email@example.com\" and press Enter to accept the default location.",
+      "Open your public key (for example ~/.ssh/id_ed25519.pub) and add it to your Git host under Settings > SSH and GPG keys > New SSH key.",
+      "If you prefer HTTPS instead of SSH, switch the remote address with git remote set-url origin https://github.com/<username>/<repository>.git."
+    ],
+    "commands": [
+      {
+        "command": "git remote -v",
+        "description": "Check whether your remote uses an SSH address (starts with git@)."
+      },
+      {
+        "command": "git remote set-url origin https://github.com/<username>/<repository>.git",
+        "description": "Switch the origin remote from SSH to HTTPS."
+      }
+    ]
+  },
+  {
+    "id": "authentication-failed",
+    "title": "Authentication failed",
+    "category": "Authentication",
+    "patterns": [
+      "Support for password authentication was removed",
+      "fatal:\\s*Authentication failed for",
+      "remote:\\s*Invalid username or token",
+      "Invalid username or password",
+      "could not read Username for 'https://",
+      "could not read Password for 'https://",
+      "HTTP Basic: Access denied"
+    ],
+    "explanation": "The Git host did not accept your username and password. GitHub and most other hosts no longer allow your normal account password for Git over HTTPS, so you need a personal access token.",
+    "steps": [
+      "Run git remote -v. Addresses starting with https:// use a username and token; addresses starting with git@ use SSH keys.",
+      "Create a personal access token on your Git host. On GitHub: Settings > Developer settings > Personal access tokens, and give it repo access.",
+      "Install a credential manager so you are not asked every time: git config --global credential.helper manager on Windows, or git config --global credential.helper osxkeychain on macOS.",
+      "Run your git pull or git push again. When asked for a password, paste the personal access token instead of your account password.",
+      "Never commit a token into a file or share it with anyone."
+    ],
+    "commands": [
+      {
+        "command": "git remote -v",
+        "description": "Check whether your remote uses HTTPS or SSH."
+      },
+      {
+        "command": "git config --global credential.helper manager",
+        "description": "Use the built-in credential manager on Windows to store the token safely."
+      },
+      {
+        "command": "git config --global credential.helper osxkeychain",
+        "description": "Use the macOS Keychain to store the token safely."
+      }
+    ]
+  },
+  {
+    "id": "pathspec-did-not-match",
+    "title": "Pathspec did not match any files",
+    "category": "Files and staging",
+    "patterns": [
+      "pathspec .* did not match any",
+      "did not match any file\\(s\\) known to git"
+    ],
+    "explanation": "The file or branch name you typed does not exist in Git's records. It may be misspelled, not created yet, not staged yet, or located in a different folder.",
+    "steps": [
+      "Check the spelling and list the files in the current folder (ls on macOS/Linux/Git Bash, dir on Windows).",
+      "Run git status to see tracked files, untracked files and the current branch.",
+      "If the file is new, stage it first with git add <file>.",
+      "If you typed a branch name (for example with git checkout), list branches with git branch --all and use the exact name."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Show untracked files and the current branch."
+      },
+      {
+        "command": "git ls-files",
+        "description": "List all files that Git is already tracking."
+      },
+      {
+        "command": "git add <file>",
+        "description": "Start tracking a file that Git does not know about yet."
+      },
+      {
+        "command": "git branch --all",
+        "description": "List local and remote branches to check the exact branch name."
+      }
+    ]
+  },
+  {
+    "id": "src-refspec-does-not-match",
+    "title": "Source refspec does not match any",
+    "category": "Pushing",
+    "patterns": [
+      "src refspec .* does not match any",
+      "src refspec"
+    ],
+    "explanation": "Git could not find the local branch you asked to push. Usually this means you have not made a commit yet, or the branch has a different name (for example master instead of main).",
+    "steps": [
+      "Check the current branch name with git branch --show-current.",
+      "Run git status and git log --oneline -5 to check whether you have at least one commit. If not, make your first commit with git add <file> followed by git commit -m \"Initial commit\".",
+      "Push using the exact branch name from step 1, for example git push -u origin main or git push -u origin master."
+    ],
+    "commands": [
+      {
+        "command": "git branch --show-current",
+        "description": "Show the name of the branch you are on."
+      },
+      {
+        "command": "git status",
+        "description": "Check whether your files are committed."
+      },
+      {
+        "command": "git push -u origin main",
+        "description": "Push the main branch and remember it as the upstream branch."
+      }
+    ]
+  },
+  {
+    "id": "author-identity-unknown",
+    "title": "Author identity unknown",
+    "category": "Commits",
+    "patterns": [
+      "Author identity unknown",
+      "Committer identity unknown",
+      "Please tell me who you are",
+      "unable to auto-detect email address"
+    ],
+    "explanation": "Every Git commit records an author name and email address. Git could not find these in your configuration, so it stopped before creating the commit.",
+    "steps": [
+      "Set your name: git config --global user.name \"Your Name\".",
+      "Set your email: git config --global user.email \"you@example.com\". Use the email linked to your Git host account if you want your commits to show up on your profile.",
+      "Check your settings with git config --global --list.",
+      "Run your commit command again."
+    ],
+    "commands": [
+      {
+        "command": "git config --global user.name \"Your Name\"",
+        "description": "Set the name that will appear on your commits."
+      },
+      {
+        "command": "git config --global user.email \"you@example.com\"",
+        "description": "Set the email that will appear on your commits."
+      },
+      {
+        "command": "git config --global --list",
+        "description": "Show your current global Git settings."
+      }
+    ]
+  },
+  {
+    "id": "destination-path-already-exists",
+    "title": "Destination path already exists",
+    "category": "Cloning",
+    "patterns": [
+      "destination path '.*' already exists and is not an empty directory",
+      "already exists and is not an empty directory"
+    ],
+    "explanation": "git clone tried to create a folder with the same name as the repository, but a non-empty folder with that name already exists in the current location.",
+    "steps": [
+      "Choose a different folder name for the clone, or move the existing folder somewhere else if you no longer need it.",
+      "Clone into a new folder name: git clone <repository-url> new-folder-name.",
+      "If the existing folder is already this project, move into it and run git status. If it is already a Git repository, use git pull instead of cloning again."
+    ],
+    "commands": [
+      {
+        "command": "git clone <repository-url> new-folder-name",
+        "description": "Clone the repository into a fresh folder with a different name."
+      },
+      {
+        "command": "git status",
+        "description": "Check whether the existing folder is already a Git repository."
+      },
+      {
+        "command": "git pull",
+        "description": "Update an existing clone instead of cloning it again."
+      }
+    ]
+  },
+  {
+    "id": "no-upstream-branch",
+    "title": "Current branch has no upstream branch",
+    "category": "Pushing",
+    "patterns": [
+      "has no upstream branch",
+      "git push --set-upstream origin"
+    ],
+    "explanation": "Your local branch exists only on your computer. Git does not yet know which remote branch it should push to, so it asks you to choose one.",
+    "steps": [
+      "Check the current branch name with git branch --show-current.",
+      "Push and set the upstream branch in one command: git push --set-upstream origin <branch-name>. The short version -u does the same thing.",
+      "After that, plain git push and git pull will work for this branch because Git remembers the link."
+    ],
+    "commands": [
+      {
+        "command": "git branch --show-current",
+        "description": "Show the branch name you need to push."
+      },
+      {
+        "command": "git push --set-upstream origin <branch-name>",
+        "description": "Push the branch and link it to the remote branch with the same name."
+      }
+    ]
+  },
+  {
+    "id": "detached-head",
+    "title": "Detached HEAD (not on a branch)",
+    "category": "Branches",
+    "patterns": [
+      "detached HEAD",
+      "You are not currently on a branch",
+      "HEAD detached at"
+    ],
+    "explanation": "You checked out a specific commit or tag instead of a branch. New commits made here would not belong to any branch, so it is easy to lose track of them.",
+    "steps": [
+      "Run git status to confirm the message 'HEAD detached at ...'.",
+      "Switch back to an existing branch with git switch main, or use git branch --all to see the branch names first.",
+      "If you already made new commits while detached and want to keep them, create a branch at your current position with git switch -c my-new-branch."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Confirm that HEAD is detached and see any changes."
+      },
+      {
+        "command": "git branch --all",
+        "description": "List local and remote branches."
+      },
+      {
+        "command": "git switch main",
+        "description": "Switch back to the main branch."
+      },
+      {
+        "command": "git switch -c my-new-branch",
+        "description": "Create a new branch from the current commit so your work is kept."
+      }
+    ]
+  },
+  {
+    "id": "lock-file-exists",
+    "title": "Git lock file already exists",
+    "category": "Repository setup",
+    "patterns": [
+      "Unable to create '.*\\.lock': File exists",
+      "cannot lock ref",
+      "Another git process seems to be running",
+      "remove the file manually to continue"
+    ],
+    "explanation": "Git creates temporary .lock files while it updates the index or a branch reference. If another Git command is still running, or an earlier command crashed, a lock file was left behind and Git refuses to continue.",
+    "steps": [
+      "Close other terminals, Git GUIs or editors that might be running a Git command in this repository.",
+      "Run git status. If it works now, the lock was released and you can retry your command.",
+      "If the error remains and you are sure no Git process is running, delete the stale lock file named in the error (often .git/index.lock): rm <lock-file> in Git Bash/macOS/Linux, or del <lock-file> in Windows Command Prompt. Deleting a lock file does not delete your files or commits.",
+      "Retry your original Git command."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Check whether Git can read the repository again."
+      }
+    ]
+  },
+  {
+    "id": "network-error",
+    "title": "Could not connect to the remote (network error)",
+    "category": "Network",
+    "patterns": [
+      "Could not resolve host",
+      "Failed to connect to .* port",
+      "unable to access '.*':\\s*(Failed to connect|Could not resolve)",
+      "Could not resolve proxy",
+      "The remote end hung up unexpectedly",
+      "RPC failed",
+      "early EOF",
+      "index-pack failed",
+      "Operation timed out",
+      "Connection timed out",
+      "Connection reset by peer"
+    ],
+    "explanation": "Git could not reach the remote server. This is usually a temporary internet problem, a wrong remote address, or a proxy or VPN blocking the connection.",
+    "steps": [
+      "Check that you have an internet connection and that your remote address is correct with git remote -v.",
+      "Check whether a proxy is configured with git config --global --get http.proxy and git config --global --get https.proxy.",
+      "Try disabling your VPN or switching networks, then run git fetch origin again.",
+      "If you are behind a proxy that you must use, set it with git config --global http.proxy http://proxy-address:port and remove it later with git config --global --unset http.proxy."
+    ],
+    "commands": [
+      {
+        "command": "git remote -v",
+        "description": "Check the remote repository address."
+      },
+      {
+        "command": "git config --global --get http.proxy",
+        "description": "Show the configured HTTP proxy, if any."
+      },
+      {
+        "command": "git config --global --get https.proxy",
+        "description": "Show the configured HTTPS proxy, if any."
+      },
+      {
+        "command": "git ls-remote origin",
+        "description": "Test whether the remote can be reached without changing your files."
+      }
+    ]
+  },
+  {
+    "id": "repository-not-found",
+    "title": "Repository not found",
+    "category": "Remotes",
+    "patterns": [
+      "Repository not found",
+      "repository '.*' not found"
+    ],
+    "explanation": "The Git host could not find a repository at the address you used. The address may have a typo, the repository may be private and your account has no access, or it may have been renamed or deleted.",
+    "steps": [
+      "Check the remote address with git remote -v.",
+      "Open the repository address in a web browser to confirm it exists and that you can see it while signed in.",
+      "If the repository is private, make sure you are authenticated with an account that has access to it.",
+      "If the address is wrong, update it with git remote set-url origin, then try again."
+    ],
+    "commands": [
+      {
+        "command": "git remote -v",
+        "description": "Show the current remote address so you can check it."
+      },
+      {
+        "command": "git remote set-url origin https://github.com/<username>/<repository>.git",
+        "description": "Correct the origin remote address."
+      },
+      {
+        "command": "git fetch origin",
+        "description": "Test the corrected remote address."
+      }
+    ]
+  },
+  {
+    "id": "no-commits-yet",
+    "title": "Branch has no commits yet",
+    "category": "Commits",
+    "patterns": [
+      "does not have any commits yet",
+      "unknown revision or path not in the working tree",
+      "bad default revision 'HEAD'",
+      "not a valid object name: '(HEAD|main|master)'",
+      "invalid reference: HEAD"
+    ],
+    "explanation": "You asked Git about a commit or branch history, but this branch does not have any commits yet. This is normal right after git init or after creating a new orphan branch.",
+    "steps": [
+      "Run git status to check which files will be included in your first commit.",
+      "Stage the files you want to keep with git add <file> or git add .",
+      "Create the first commit with git commit -m \"Initial commit\".",
+      "Then retry the command that failed, for example git log --oneline -5 or git push -u origin main."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Show files that are ready to be committed."
+      },
+      {
+        "command": "git add .",
+        "description": "Stage all files in the current folder for the first commit."
+      },
+      {
+        "command": "git commit -m \"Initial commit\"",
+        "description": "Create the first commit on this branch."
+      },
+      {
+        "command": "git log --oneline -5",
+        "description": "Check that commits exist now."
+      }
+    ]
+  },
+  {
+    "id": "branch-already-exists",
+    "title": "A branch with that name already exists",
+    "category": "Branches",
+    "patterns": [
+      "branch named '.*' already exists",
+      "a branch named .* already exists"
+    ],
+    "explanation": "git branch or git switch -c tried to create a new branch, but a local branch with the same name already exists. Git does not overwrite existing branches by default.",
+    "steps": [
+      "List local branches with git branch --list and check the exact name.",
+      "Switch to the existing branch with git switch <branch-name> if you want to keep working on it.",
+      "If you want a different new branch, choose another name: git switch -c <new-branch-name>.",
+      "If the old branch is no longer needed, delete it with git branch -d <branch-name> first."
+    ],
+    "commands": [
+      {
+        "command": "git branch --list",
+        "description": "Show all local branch names."
+      },
+      {
+        "command": "git switch <branch-name>",
+        "description": "Switch to the branch that already exists."
+      },
+      {
+        "command": "git switch -c <new-branch-name>",
+        "description": "Create a new branch with a different name."
+      },
+      {
+        "command": "git branch -d <branch-name>",
+        "description": "Delete an old branch that has already been merged."
+      }
+    ]
+  },
+  {
+    "id": "outside-repository",
+    "title": "Path is outside the repository",
+    "category": "Files and staging",
+    "patterns": [
+      "is outside repository",
+      "outside repository at"
+    ],
+    "explanation": "The file path you gave points to a file or folder that is not inside this Git working tree. Git only tracks files inside the repository folder, so it refuses paths that use ../ or point elsewhere on the disk.",
+    "steps": [
+      "Check the path you typed and confirm the file is inside your project folder.",
+      "Move or copy the file into the repository folder first.",
+      "Stage it with a path relative to the repository root, for example git add path/to/file.",
+      "Run git status to confirm the file is now listed."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Show the state of files inside the repository."
+      },
+      {
+        "command": "git add <relative-path>",
+        "description": "Stage a file using a path inside the repository."
+      },
+      {
+        "command": "git ls-files",
+        "description": "List files that Git is already tracking."
+      }
+    ]
+  },
+  {
+    "id": "not-possible-to-fast-forward",
+    "title": "Need to merge or rebase before pulling",
+    "category": "Merging and pulling",
+    "patterns": [
+      "Not possible to fast-forward",
+      "Need to specify how to reconcile divergent branches"
+    ],
+    "explanation": "Your local branch and the remote branch both have commits that the other side does not have. Git is set to allow only fast-forward pulls, or it does not know whether to merge or rebase, so it stops instead of choosing for you.",
+    "steps": [
+      "Run git fetch origin and git status to confirm your branch has diverged from its upstream.",
+      "Choose one way to combine the histories: git pull --rebase origin <branch-name> replays your commits on top of the remote branch, while git pull --no-rebase origin <branch-name> creates a merge commit.",
+      "Resolve any conflicts, then stage the fixed files and commit (merge) or run git rebase --continue (rebase).",
+      "To remember your preferred pull behaviour, run git config --global pull.rebase true for rebase or git config --global pull.rebase false for merge."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Check whether your branch has diverged from the remote."
+      },
+      {
+        "command": "git pull --rebase origin <branch-name>",
+        "description": "Replay your local commits on top of the remote branch."
+      },
+      {
+        "command": "git pull --no-rebase origin <branch-name>",
+        "description": "Combine the two histories with a merge commit."
+      },
+      {
+        "command": "git config --global pull.rebase true",
+        "description": "Tell Git to use rebase for future pulls by default."
+      }
+    ]
+  },
+  {
+    "id": "ssl-certificate-error",
+    "title": "SSL certificate verification failed",
+    "category": "Network",
+    "patterns": [
+      "SSL certificate problem",
+      "server certificate verification failed",
+      "self-signed certificate",
+      "unable to get local issuer certificate",
+      "SSL certificate verify result"
+    ],
+    "explanation": "Git could not verify the HTTPS certificate of the remote server. This often happens behind a corporate proxy or antivirus that replaces certificates, with an outdated certificate bundle, or when connecting to an internal server with a self-signed certificate.",
+    "steps": [
+      "Check that your computer's date and time are correct, then try again.",
+      "If you are on a company network, ask IT for the correct CA certificate bundle or proxy settings.",
+      "Tell Git where the trusted CA bundle is with git config --global http.sslCAInfo /path/to/ca-bundle.crt.",
+      "Only as a temporary last resort on a network you trust, skip verification for one command with git -c http.sslVerify=false fetch origin. Do not disable SSL verification permanently."
+    ],
+    "commands": [
+      {
+        "command": "git config --global --get http.sslCAInfo",
+        "description": "Show the custom CA certificate bundle path, if any."
+      },
+      {
+        "command": "git config --global --get http.proxy",
+        "description": "Show the configured HTTP proxy, if any."
+      },
+      {
+        "command": "git -c http.sslVerify=false fetch origin",
+        "description": "Temporarily fetch without certificate verification. Only use this on a trusted network and never as a permanent setting."
+      }
+    ]
+  },
+  {
+    "id": "protected-branch-push-rejected",
+    "title": "Push rejected by a protected branch rule",
+    "category": "Pushing",
+    "patterns": [
+      "GH006",
+      "protected branch hook declined",
+      "pre-receive hook declined",
+      "not allowed to push code to protected branches",
+      "protected branch update failed"
+    ],
+    "explanation": "The remote rejected your push because the branch is protected. Git hosts such as GitHub and GitLab block direct pushes to important branches unless required reviews, status checks or higher permissions are satisfied.",
+    "steps": [
+      "Create a new branch for your work with git switch -c feature/my-change.",
+      "Push the new branch instead: git push -u origin feature/my-change.",
+      "Open a pull request (or merge request) from that branch so the changes can be reviewed.",
+      "If you truly need to update the protected branch directly, ask a repository admin to change the branch protection rules."
+    ],
+    "commands": [
+      {
+        "command": "git switch -c feature/my-change",
+        "description": "Create a new working branch from your current commits."
+      },
+      {
+        "command": "git push -u origin feature/my-change",
+        "description": "Push the new branch and set its upstream."
+      },
+      {
+        "command": "git status",
+        "description": "Confirm you are on the branch you intend to push."
+      }
+    ]
+  },
+  {
+    "id": "filesystem-permission-denied",
+    "title": "Permission denied writing to the repository",
+    "category": "Repository setup",
+    "patterns": [
+      "insufficient permission for adding an object",
+      "Permission denied.*\\.git/",
+      "unable to create '.*': Permission denied",
+      "could not open '.git/.*': Permission denied"
+    ],
+    "explanation": "Git could not write a file inside the .git folder because your operating-system user does not have permission. This commonly happens when a repository was created or modified with sudo or by another user, or when antivirus or another program is locking the folder.",
+    "steps": [
+      "Check which user owns the repository folder and which user you are running as.",
+      "On macOS/Linux, fix ownership with sudo chown -R \"$USER\" /path/to/repository, or recreate the repository as your normal user instead of with sudo.",
+      "On Windows, open the folder's Properties > Security settings and make sure your account has write access.",
+      "Close programs that may be holding .git files open, then retry your Git command."
+    ],
+    "commands": [
+      {
+        "command": "git status",
+        "description": "Check whether Git can still read the repository."
+      },
+      {
+        "command": "git rev-parse --show-toplevel",
+        "description": "Show the root folder of the repository so you can check its permissions."
+      }
+    ]
+  },
+  {
+    "id": "invalid-git-config",
+    "title": "Invalid Git configuration file",
+    "category": "Repository setup",
+    "patterns": [
+      "bad config line",
+      "bad boolean config value",
+      "bad numeric config value",
+      "fatal:\\s*bad config"
+    ],
+    "explanation": "Git found a line in one of its configuration files that it cannot read. A missing quote, a missing [section] header or an invalid value can stop almost every Git command until it is fixed.",
+    "steps": [
+      "Read the error carefully: it names the file and line number, for example ~/.gitconfig line 4.",
+      "Open that file in a plain text editor and look at the reported line for missing quotes, missing [section] headers or typos.",
+      "Fix or remove the broken line and save the file.",
+      "Run git config --list --show-origin to check that Git can read all settings again."
+    ],
+    "commands": [
+      {
+        "command": "git config --list --show-origin",
+        "description": "List all settings and the file each one came from."
+      },
+      {
+        "command": "git config --global --list",
+        "description": "Show only the global Git settings."
+      }
+    ]
+  }
+]
